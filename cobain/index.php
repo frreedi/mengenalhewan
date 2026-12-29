@@ -7,6 +7,8 @@
    File ini = "pengatur halaman". Pilih halaman lewat ?p=...
      home (Beranda) | kategori | detail&id=<slug> | kuis | tentang
    ===================================================================== */
+ini_set('display_errors', '0');                // jangan tampilkan pesan error/path server ke pengunjung...
+ini_set('log_errors', '1');                    // ...tetapi tetap catat di log server
 if (extension_loaded('zlib') && !ini_get('zlib.output_compression')) ob_start('ob_gzhandler');   // HTML berisi banyak SVG: kompres agar cepat dimuat
 session_start();
 
@@ -18,6 +20,7 @@ require ROOT.'/includes/karakter/karakter.php';// gambar SVG tiap hewan
 require ROOT.'/includes/latar.php';            // latar panggung (darat/air/udara)
 require ROOT.'/includes/template.php';         // header, footer, kartu hewan
 
+$_GET = array_filter($_GET, 'is_string');      // abaikan parameter yang bukan teks, mis. ?id[]=a
 $p = $_GET['p'] ?? 'home';                     // halaman yang diminta
 require ROOT.'/includes/kuis-logika.php';      // proses jawaban kuis (sebelum HTML dikirim)
 

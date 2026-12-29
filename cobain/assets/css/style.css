@@ -199,6 +199,10 @@ header{view-transition-name:hdr}
 
 @media(max-width:760px){.hero,.detail,.grid3,.list,.opts{grid-template-columns:1fr}header{padding:10px 14px}.stage{height:380px}.fig{width:84%}.stage.udara .fig{width:80%;margin-bottom:24%}.stage.air .fig{width:86%}.stage.a-burung-hantu .fig{width:78%}.motion span{display:none}.motion{padding:10px 12px}}
 @media(max-width:420px){.stage{height:340px}}
+/* ponsel: tiap menu tetap utuh dalam satu baris; tombol, kotak cari & kartu ikut menyempit */
+@media(max-width:500px){nav{display:flex;flex-wrap:wrap}nav a{white-space:nowrap}}
+@media(max-width:400px){.detail,.list{grid-template-columns:minmax(0,1fr)}.nav2{grid-template-columns:repeat(2,minmax(0,1fr))}.nav2 .btn{padding:11px 4px;font-size:.85rem;white-space:nowrap}.search input{min-width:0}.item .tx{min-width:0}}
+@media(max-width:430px){.qrow{flex-direction:column}.qrow h3{align-self:stretch}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}   /* setelan sistem diterapkan lewat kelas html.calm (lihat skrip di <head>) */
 html.calm *,html.calm *:before,html.calm *:after{animation:none!important;transition:none!important}
 html.calm .rv{opacity:1!important}

@@ -1,0 +1,4 @@
+# Dokumentasi (README.md, dll) dan file .htaccess tidak boleh dibuka lewat browser
+<FilesMatch "(?i)(^\.ht|\.md$)">
+    Require all denied
+</FilesMatch>
